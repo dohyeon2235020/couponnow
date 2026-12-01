@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- 쿠폰나우 통계 페이지: index.html의 'JSON 내려받기'로 받은 data.json을 읽어 지표 탭 3개를 계산한다.
+     지표 1 정산 확정 금액 = 합계(price) · 주문 status '거래 완료 / 정산 확정' · couponId로 쿠폰 연결 · seller 기준
+     지표 2 내가 아낀 금액 = 합계(listPrice − price) · 같은 완료 주문 · buyer 기준
+     지표 3 신고 사유별 건수 = 건수(reason) · 전체 신고 -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쿠폰나우 통계</title>
+<style>
+:root{--red:#c50035;--red-dark:#ad002f;--bg:#f7f8ff;--blue:#e4eeff;--ink:#0c1830;--muted:#627493;--line:#e7ebf4;--green:#009b70;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+#app{width:100%;max-width:475px;min-height:100vh;margin:0 auto;background:var(--bg)}
+.top{height:70px;display:flex;align-items:center;gap:13px;padding:0 22px;background:#f8f9ff;border-bottom:1px solid #edf0f8;position:sticky;top:0;z-index:5}
+.brandmark{font-size:27px;font-weight:900;color:var(--red)}
+.top-title{font-size:20px;font-weight:650;letter-spacing:-.45px;flex:1}
+.content{padding:16px 20px 32px}
+.page-title{font-size:25px;letter-spacing:-.7px;font-weight:850;line-height:1.25;margin:4px 0 6px}
+.section-title{font-size:18px;font-weight:800;letter-spacing:-.35px;margin:22px 1px 10px;display:flex;align-items:center;justify-content:space-between}
+.sub{font-size:13px;color:var(--muted);line-height:1.5}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(21,37,67,.045)}
+.soft{background:#e9f0ff;border-radius:17px;padding:14px 16px}
+.notice{background:#fdecef;border-radius:16px;padding:12px 15px;color:#a20b25;font-size:13px;line-height:1.5;margin-top:10px}
+.pill{display:inline-block;font-size:11px;font-weight:750;padding:4px 9px;border-radius:999px;background:#e4edff;color:#2e5d9e;white-space:nowrap}
+.pill.green{background:#ddf5ec;color:#00845f}.pill.gray{background:#eef1f6;color:#627493}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{min-height:48px;border-radius:13px;padding:12px 15px;font-size:15px;font-weight:800;background:var(--red);color:#fff;box-shadow:0 3px 7px rgba(197,0,53,.12);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.block{width:100%}
+.field{margin-top:12px}.field label{display:block;font-size:13px;font-weight:750;color:#42536e;margin:0 2px 6px}
+.field select{width:100%;border:1px solid #e4eaf4;border-radius:13px;padding:13px;background:#fff;color:var(--ink)}
+.field select:disabled{background:#f3f5fa;color:#9aa6ba}
+.metric-label{font-size:13px;color:var(--muted);font-weight:750}
+.metric-value{font-size:30px;font-weight:850;letter-spacing:-1px;margin:6px 0 4px}
+.metric-value.empty{color:#b3bdcc}
+.metric-value.green{color:var(--green)}
+.divider{height:1px;background:var(--line);margin:12px 0}
+.reason{padding:10px 0;border-bottom:1px solid #eef1f6}.reason:last-child{border-bottom:0}
+.reason-name{font-size:14px;font-weight:750}
+.reason-num{font-size:14px;font-weight:800;white-space:nowrap}
+.bar{height:9px;border-radius:999px;background:#eef1f6;margin-top:8px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:var(--red);width:0;transition:width .3s}
+.footnote{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin-top:18px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top"><span class="brandmark">ϟ</span><div class="top-title">쿠폰나우 통계</div></header>
+  <main class="content">
+    <h1 class="page-title">거래·신고 통계</h1>
+    <p class="sub" style="margin:0 2px 14px">쿠폰나우 앱에서 내려받은 data.json을 불러오면 지표 3개를 계산해요.</p>
+
+    <div class="card">
+      <div class="row"><b>데이터 파일</b><span id="filePill" class="pill gray">불러오기 전</span></div>
+      <div id="fileInfo" class="sub" style="margin-top:6px">아직 불러온 파일이 없습니다.</div>
+      <input id="fileInput" type="file" accept=".json,application/json" class="hidden">
+      <button id="loadBtn" class="btn block" style="margin-top:12px">⤒ JSON 불러오기</button>
+      <div id="error" class="notice hidden" role="alert"></div>
+      <div class="field">
+        <label for="person">보는 기준</label>
+        <select id="person" disabled><option value="">전체</option></select>
+      </div>
+    </div>
+
+    <div class="section-title">정산 확정 금액 <span class="pill">합계</span></div>
+    <div class="card">
+      <div class="metric-label" id="settleLabel">전체 판매자</div>
+      <div class="metric-value empty" id="settleValue">—원</div>
+      <div class="sub" id="settleSub">완료 거래 —건 · 판매가(price) 합계</div>
+    </div>
+
+    <div class="section-title"><span id="saveTitle">전체 구매자 절약 금액</span> <span class="pill">합계</span></div>
+    <div class="card">
+      <div class="metric-label" id="saveLabel">전체 구매자</div>
+      <div class="metric-value empty" id="saveValue">—원</div>
+      <div class="sub" id="saveSub">완료 거래 —건 · 정가(listPrice) − 판매가(price) 합계</div>
+    </div>
+
+    <div class="section-title">신고 사유별 건수 <span class="pill">건수</span></div>
+    <div class="card">
+      <div class="row"><span class="metric-label">전체 신고</span><b id="reportTotal">—건</b></div>
+      <div class="divider"></div>
+      <div id="reasonList"></div>
+      <div class="sub" style="margin-top:8px">보는 기준과 관계없이 전체 신고를 셉니다.</div>
+    </div>
+
+    <p class="footnote">금액은 천 단위 쉼표, 비율은 %로 표시합니다. 이 페이지는 파일을 읽기만 하며 앱 데이터를 바꾸지 않습니다.</p>
+  </main>
+</div>
+<script>
+const COMPLETE="거래 완료 / 정산 확정";
+const BASE_REASONS=["사용할 수 없는 쿠폰","이미 사용된 쿠폰","연락 두절"];
+const $=s=>document.querySelector(s);
+const num=n=>Number(n||0).toLocaleString("ko-KR");
+const won=n=>num(n)+"원";
+const pct=(a,b)=>b?Math.round(a/b*100)+"%":"0%";
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let data=null;
+
+function showError(msg){const e=$("#error");e.textContent=msg;e.classList.toggle("hidden",!msg)}
+
+function validate(d){
+  if(!d||typeof d!=="object"||Array.isArray(d))return "data.json 모양이 다릅니다. 쿠폰나우의 'JSON 내려받기'로 받은 파일인지 확인하세요.";
+  const miss=["coupons","orders","reports"].filter(k=>!Array.isArray(d[k]));
+  if(miss.length)return `필요한 표가 없습니다: ${miss.join(", ")}`;
+  return "";
+}
+
+/* 완료 주문 + 쿠폰을 couponId로 연결 */
+function completedDeals(d){
+  const byId=new Map(d.coupons.map(c=>[c.id,c]));
+  const done=d.orders.filter(o=>o.status===COMPLETE);
+  const deals=[];let unlinked=0;
+  done.forEach(o=>{const c=byId.get(o.couponId);if(!c){unlinked++;return}deals.push({buyer:o.buyer,seller:c.seller,price:Number(c.price)||0,listPrice:Number(c.listPrice)||0})});
+  return {deals,unlinked};
+}
+
+function fillPeople(d){
+  const sel=$("#person");const sellers=new Set(d.coupons.map(c=>c.seller).filter(Boolean));const buyers=new Set(d.orders.map(o=>o.buyer).filter(Boolean));
+  const names=[...new Set([...sellers,...buyers])].sort((a,b)=>a.localeCompare(b,"ko"));
+  sel.innerHTML=`<option value="">전체</option>`+names.map(n=>{const tags=[sellers.has(n)?"판매자":"",buyers.has(n)?"구매자":""].filter(Boolean).join("·");return `<option value="${esc(n)}">${esc(n)} (${tags})</option>`}).join("");
+  sel.disabled=false;
+}
+
+function renderEmpty(){
+  $("#settleLabel").textContent="전체 판매자";$("#settleValue").textContent="—원";$("#settleValue").className="metric-value empty";$("#settleSub").textContent="완료 거래 —건 · 판매가(price) 합계";
+  $("#saveTitle").textContent="전체 구매자 절약 금액";$("#saveLabel").textContent="전체 구매자";$("#saveValue").textContent="—원";$("#saveValue").className="metric-value empty";$("#saveSub").textContent="완료 거래 —건 · 정가(listPrice) − 판매가(price) 합계";
+  $("#reportTotal").textContent="—건";
+  $("#reasonList").innerHTML=BASE_REASONS.map(r=>`<div class="reason"><div class="row"><span class="reason-name">${esc(r)}</span><span class="reason-num sub">—건 · —%</span></div><div class="bar"><span></span></div></div>`).join("");
+}
+
+function render(){
+  if(!data){renderEmpty();return}
+  const who=$("#person").value;
+  const {deals,unlinked}=completedDeals(data);
+  // 지표 1 정산 확정 금액
+  const sellDeals=who?deals.filter(x=>x.seller===who):deals;
+  const settle=sellDeals.reduce((s,x)=>s+x.price,0);
+  $("#settleLabel").textContent=who?`${who}님 (판매자 기준)`:"전체 판매자";
+  $("#settleValue").textContent=won(settle);$("#settleValue").className="metric-value";
+  $("#settleSub").textContent=`완료 거래 ${num(sellDeals.length)}건 · 판매가(price) 합계${unlinked?` · 쿠폰을 찾지 못한 주문 ${num(unlinked)}건 제외`:""}`;
+  // 지표 2 내가 아낀 금액
+  const buyDeals=who?deals.filter(x=>x.buyer===who):deals;
+  const saved=buyDeals.reduce((s,x)=>s+(x.listPrice-x.price),0);
+  const listSum=buyDeals.reduce((s,x)=>s+x.listPrice,0);
+  $("#saveTitle").textContent=who?"내가 아낀 금액":"전체 구매자 절약 금액";$("#saveLabel").textContent=who?`${who}님 (구매자 기준)`:"전체 구매자";
+  $("#saveValue").textContent=won(saved);$("#saveValue").className="metric-value green";
+  $("#saveSub").textContent=`완료 거래 ${num(buyDeals.length)}건 · 정가 합계 ${won(listSum)} 대비 ${pct(saved,listSum)} 절약`;
+  // 지표 3 신고 사유별 건수 (전체)
+  const counts=new Map(BASE_REASONS.map(r=>[r,0]));
+  data.reports.forEach(r=>{const k=r.reason||"사유 없음";counts.set(k,(counts.get(k)||0)+1)});
+  const total=data.reports.length;const max=Math.max(1,...counts.values());
+  const rows=[...counts.entries()].sort((a,b)=>b[1]-a[1]);
+  $("#reportTotal").textContent=`${num(total)}건`;
+  $("#reasonList").innerHTML=rows.map(([r,n])=>`<div class="reason"><div class="row"><span class="reason-name">${esc(r)}</span><span class="reason-num">${num(n)}건 <span class="sub">· ${pct(n,total)}</span></span></div><div class="bar"><span style="width:${n/max*100}%"></span></div></div>`).join("");
+}
+
+$("#loadBtn").addEventListener("click",()=>$("#fileInput").click());
+$("#fileInput").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let d;try{d=JSON.parse(reader.result)}catch(err){showError("JSON 파일을 읽을 수 없습니다. 파일이 손상되지 않았는지 확인하세요.");e.target.value="";return}
+    const msg=validate(d);if(msg){showError(msg);e.target.value="";return}
+    showError("");data=d;fillPeople(d);
+    $("#filePill").textContent="불러옴";$("#filePill").className="pill green";
+    $("#fileInfo").textContent=`${f.name} · 쿠폰 ${num(d.coupons.length)} · 주문 ${num(d.orders.length)} · 신고 ${num(d.reports.length)}건`;
+    render();e.target.value="";
+  };
+  reader.readAsText(f,"utf-8");
+});
+$("#person").addEventListener("change",render);
+renderEmpty();
+</script>
+</body>
+</html>

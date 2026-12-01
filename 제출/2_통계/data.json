@@ -1,0 +1,526 @@
+{
+  "coupons": [
+    {
+      "id": "sb",
+      "brand": "스타벅스",
+      "name": "아메리카노 Tall",
+      "category": "카페",
+      "listPrice": 10000,
+      "price": 8600,
+      "expiry": "2026-11-30",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-01 10:00",
+      "codeTail": "5821",
+      "proof": "첨부됨",
+      "status": "이미 판매됨",
+      "seller": "김하늘",
+      "createdAt": "2026-11-01 10:00",
+      "memo": ""
+    },
+    {
+      "id": "gs",
+      "brand": "GS25",
+      "name": "모바일상품권 5,000원권",
+      "category": "편의점",
+      "listPrice": 5000,
+      "price": 4300,
+      "expiry": "2026-12-15",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-02 11:20",
+      "codeTail": "7560",
+      "proof": "첨부됨",
+      "status": "이미 판매됨",
+      "seller": "박도윤",
+      "createdAt": "2026-11-02 11:20",
+      "memo": ""
+    },
+    {
+      "id": "bm",
+      "brand": "배달의민족",
+      "name": "상품권 20,000원권",
+      "category": "배달",
+      "listPrice": 20000,
+      "price": 17200,
+      "expiry": "2026-12-31",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-03 09:40",
+      "codeTail": "9299",
+      "proof": "첨부됨",
+      "status": "이미 판매됨",
+      "seller": "김하늘",
+      "createdAt": "2026-11-03 09:40",
+      "memo": "급처"
+    },
+    {
+      "id": "pb",
+      "brand": "파리바게뜨",
+      "name": "모바일 금액권 15,000원권",
+      "category": "베이커리",
+      "listPrice": 15000,
+      "price": 12900,
+      "expiry": "2026-11-20",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-04 15:10",
+      "codeTail": "2038",
+      "proof": "첨부됨",
+      "status": "거래 중",
+      "seller": "김하늘",
+      "createdAt": "2026-11-04 15:10",
+      "memo": ""
+    },
+    {
+      "id": "cu",
+      "brand": "CU",
+      "name": "모바일상품권 3,000원권",
+      "category": "편의점",
+      "listPrice": 3000,
+      "price": 2600,
+      "expiry": "2026-12-10",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-05 13:00",
+      "codeTail": "3777",
+      "proof": "첨부됨",
+      "status": "이미 판매됨",
+      "seller": "박도윤",
+      "createdAt": "2026-11-05 13:00",
+      "memo": ""
+    },
+    {
+      "id": "mega",
+      "brand": "메가MGC커피",
+      "name": "(ICE) 아메리카노",
+      "category": "카페",
+      "listPrice": 2000,
+      "price": 1700,
+      "expiry": "2027-02-28",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-06 14:05",
+      "codeTail": "5516",
+      "proof": "첨부됨",
+      "status": "판매 중",
+      "seller": "박도윤",
+      "createdAt": "2026-11-06 14:05",
+      "memo": ""
+    },
+    {
+      "id": "bhc",
+      "brand": "BHC",
+      "name": "뿌링클 치킨 교환권",
+      "category": "배달",
+      "listPrice": 25000,
+      "price": 21500,
+      "expiry": "2027-01-15",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-07 09:15",
+      "codeTail": "7255",
+      "proof": "첨부됨",
+      "status": "판매 중",
+      "seller": "판매자 하나",
+      "createdAt": "2026-11-07 09:15",
+      "memo": ""
+    },
+    {
+      "id": "br",
+      "brand": "배스킨라빈스",
+      "name": "모바일 금액권 10,000원권",
+      "category": "디저트",
+      "listPrice": 10000,
+      "price": 8600,
+      "expiry": "2027-03-31",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-07 16:45",
+      "codeTail": "8994",
+      "proof": "첨부됨",
+      "status": "거래 중",
+      "seller": "박도윤",
+      "createdAt": "2026-11-07 16:45",
+      "memo": ""
+    },
+    {
+      "id": "sul",
+      "brand": "설빙",
+      "name": "인절미 빙수 교환권",
+      "category": "디저트",
+      "listPrice": 14000,
+      "price": 11900,
+      "expiry": "2027-02-10",
+      "usableDate": "",
+      "usedCheck": "미사용 확인",
+      "checkedAt": "2026-11-10 08:30",
+      "codeTail": "1733",
+      "proof": "첨부됨",
+      "status": "판매 중",
+      "seller": "박도윤",
+      "createdAt": "2026-11-10 08:30",
+      "memo": ""
+    }
+  ],
+  "orders": [
+    {
+      "id": "o-0001",
+      "couponId": "sb",
+      "buyer": "구매자 민수",
+      "status": "거래 완료 / 정산 확정",
+      "payStatus": "정산 완료",
+      "createdAt": "2026-11-02 09:10",
+      "approvedAt": "2026-11-02 09:40",
+      "usedAt": "2026-11-03 12:00",
+      "rating": 5
+    },
+    {
+      "id": "o-0002",
+      "couponId": "gs",
+      "buyer": "구매자 지은",
+      "status": "거래 완료 / 정산 확정",
+      "payStatus": "정산 완료",
+      "createdAt": "2026-11-03 10:00",
+      "approvedAt": "2026-11-03 10:20",
+      "usedAt": "2026-11-04 18:30",
+      "rating": 4
+    },
+    {
+      "id": "o-0003",
+      "couponId": "bm",
+      "buyer": "구매자 민수",
+      "status": "거래 완료 / 정산 확정",
+      "payStatus": "정산 완료",
+      "createdAt": "2026-11-04 14:00",
+      "approvedAt": "2026-11-04 15:10",
+      "usedAt": "2026-11-06 19:00",
+      "rating": 5
+    },
+    {
+      "id": "o-0004",
+      "couponId": "cu",
+      "buyer": "구매자 지은",
+      "status": "거래 완료 / 정산 확정",
+      "payStatus": "정산 완료",
+      "createdAt": "2026-11-06 11:00",
+      "approvedAt": "2026-11-06 11:45",
+      "usedAt": "2026-11-08 13:10",
+      "rating": ""
+    },
+    {
+      "id": "o-0005",
+      "couponId": "pb",
+      "buyer": "구매자 민수",
+      "status": "승인 대기",
+      "payStatus": "보관 중",
+      "createdAt": "2026-11-10 09:15",
+      "approvedAt": "",
+      "usedAt": "",
+      "rating": ""
+    },
+    {
+      "id": "o-0006",
+      "couponId": "br",
+      "buyer": "구매자 지은",
+      "status": "바코드 공개 / 사용 중",
+      "payStatus": "보관 중",
+      "createdAt": "2026-11-09 16:00",
+      "approvedAt": "2026-11-09 16:30",
+      "usedAt": "",
+      "rating": ""
+    },
+    {
+      "id": "o-0007",
+      "couponId": "bhc",
+      "buyer": "구매자 민수",
+      "status": "취소됨",
+      "payStatus": "환불 완료",
+      "createdAt": "2026-11-09 10:00",
+      "approvedAt": "",
+      "usedAt": "",
+      "rating": ""
+    }
+  ],
+  "points": [
+    {
+      "id": "p0001",
+      "user": "구매자 민수",
+      "type": "충전",
+      "amount": 50000,
+      "orderId": "",
+      "createdAt": "2026-11-01 09:00"
+    },
+    {
+      "id": "p0002",
+      "user": "구매자 지은",
+      "type": "충전",
+      "amount": 50000,
+      "orderId": "",
+      "createdAt": "2026-11-01 09:05"
+    },
+    {
+      "id": "p0003",
+      "user": "구매자 민수",
+      "type": "결제",
+      "amount": 8600,
+      "orderId": "o-0001",
+      "createdAt": "2026-11-02 09:10"
+    },
+    {
+      "id": "p0004",
+      "user": "구매자 지은",
+      "type": "결제",
+      "amount": 4300,
+      "orderId": "o-0002",
+      "createdAt": "2026-11-03 10:00"
+    },
+    {
+      "id": "p0005",
+      "user": "김하늘",
+      "type": "정산",
+      "amount": 8600,
+      "orderId": "o-0001",
+      "createdAt": "2026-11-03 12:00"
+    },
+    {
+      "id": "p0006",
+      "user": "구매자 민수",
+      "type": "결제",
+      "amount": 17200,
+      "orderId": "o-0003",
+      "createdAt": "2026-11-04 14:00"
+    },
+    {
+      "id": "p0007",
+      "user": "박도윤",
+      "type": "정산",
+      "amount": 4300,
+      "orderId": "o-0002",
+      "createdAt": "2026-11-04 18:30"
+    },
+    {
+      "id": "p0008",
+      "user": "구매자 지은",
+      "type": "결제",
+      "amount": 2600,
+      "orderId": "o-0004",
+      "createdAt": "2026-11-06 11:00"
+    },
+    {
+      "id": "p0009",
+      "user": "김하늘",
+      "type": "정산",
+      "amount": 17200,
+      "orderId": "o-0003",
+      "createdAt": "2026-11-06 19:00"
+    },
+    {
+      "id": "p0010",
+      "user": "박도윤",
+      "type": "정산",
+      "amount": 2600,
+      "orderId": "o-0004",
+      "createdAt": "2026-11-08 13:10"
+    },
+    {
+      "id": "p0011",
+      "user": "구매자 민수",
+      "type": "결제",
+      "amount": 21500,
+      "orderId": "o-0007",
+      "createdAt": "2026-11-09 10:00"
+    },
+    {
+      "id": "p0012",
+      "user": "구매자 민수",
+      "type": "환불",
+      "amount": 21500,
+      "orderId": "o-0007",
+      "createdAt": "2026-11-09 12:00"
+    },
+    {
+      "id": "p0013",
+      "user": "구매자 지은",
+      "type": "결제",
+      "amount": 8600,
+      "orderId": "o-0006",
+      "createdAt": "2026-11-09 16:00"
+    },
+    {
+      "id": "p0014",
+      "user": "구매자 민수",
+      "type": "결제",
+      "amount": 12900,
+      "orderId": "o-0005",
+      "createdAt": "2026-11-10 09:15"
+    },
+    {
+      "id": "p0015",
+      "user": "김하늘",
+      "type": "출금",
+      "amount": 10000,
+      "orderId": "",
+      "createdAt": "2026-11-12 10:00"
+    }
+  ],
+  "users": [
+    {
+      "name": "김하늘",
+      "role": "사용자",
+      "bank": "국민",
+      "account": "000-0000-0000",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 0,
+      "baseRating": ""
+    },
+    {
+      "name": "구매자 민수",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 0,
+      "baseRating": ""
+    },
+    {
+      "name": "구매자 지은",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 0,
+      "baseRating": ""
+    },
+    {
+      "name": "박도윤",
+      "role": "사용자",
+      "bank": "국민",
+      "account": "000-0000-0000",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 56,
+      "baseRating": 4.7
+    },
+    {
+      "name": "판매자 하나",
+      "role": "사용자",
+      "bank": "신한",
+      "account": "000-0000-0000",
+      "consent": "동의함",
+      "restricted": "예",
+      "baseDeals": 0,
+      "baseRating": ""
+    },
+    {
+      "name": "카페러버",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 128,
+      "baseRating": 4.9
+    },
+    {
+      "name": "편의점왕",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 87,
+      "baseRating": 4.6
+    },
+    {
+      "name": "치킨마스터",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 34,
+      "baseRating": 4.8
+    },
+    {
+      "name": "디저트하우스",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 12,
+      "baseRating": 4.3
+    },
+    {
+      "name": "바게트매니아",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 4,
+      "baseRating": 4.2
+    },
+    {
+      "name": "새내기 판매자",
+      "role": "사용자",
+      "bank": "",
+      "account": "",
+      "consent": "동의함",
+      "restricted": "아니오",
+      "baseDeals": 1,
+      "baseRating": 5
+    }
+  ],
+  "reports": [
+    {
+      "couponId": "pb",
+      "reporter": "구매자 민수",
+      "reason": "사용할 수 없는 쿠폰",
+      "detail": "매장에서 사용을 거부했습니다.",
+      "proofFiles": [],
+      "createdAt": "2026-11-10 13:30",
+      "result": ""
+    },
+    {
+      "couponId": "bm",
+      "reporter": "구매자 민수",
+      "reason": "연락 두절",
+      "detail": "송금 후 연락이 없습니다.",
+      "proofFiles": [],
+      "createdAt": "2026-11-07 10:20",
+      "result": "이용 제한"
+    },
+    {
+      "couponId": "cu",
+      "reporter": "구매자 지은",
+      "reason": "이미 사용된 쿠폰",
+      "detail": "",
+      "proofFiles": [],
+      "createdAt": "2026-11-08 14:00",
+      "result": "환불 요구"
+    },
+    {
+      "couponId": "gs",
+      "reporter": "구매자 지은",
+      "reason": "사용할 수 없는 쿠폰",
+      "detail": "",
+      "proofFiles": [],
+      "createdAt": "2026-11-05 09:00",
+      "result": "기각"
+    },
+    {
+      "couponId": "br",
+      "reporter": "구매자 지은",
+      "reason": "연락 두절",
+      "detail": "",
+      "proofFiles": [],
+      "createdAt": "2026-11-10 11:00",
+      "result": ""
+    }
+  ]
+}
