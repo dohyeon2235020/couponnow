@@ -1,5 +1,7 @@
 # 쿠폰나우 (CouponNow)
 
+> 🔗 **앱 실행:** https://dohyeon2235020.github.io/couponnow/
+
 개인끼리 기프티콘을 직접 사고파는 C2C 거래 앱 프로토타입 (웹사이트 기획 구축 / 비즈니스앱개발 과제).
 
 - `4_html/index.html` — 앱 프로토타입 (단일 파일, 브라우저로 열기)
